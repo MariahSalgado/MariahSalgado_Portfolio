@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mariah Salgado – Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-alt: #0d0d0d;
+      --text: #f5f5f5;
+      --muted: #b3b3b3;
+      --border-soft: #333333;
+      --accent: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #141414 0, #050505 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0 1.5rem;
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(18px);
+      background: rgba(5, 5, 5, 0.94);
+      z-index: 20;
+    }
+
+    .logo-mark {
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover::after,
+    nav a:focus-visible::after {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.1fr);
+      gap: 2.5rem;
+      align-items: center;
+      padding: 2.5rem 0 2.75rem;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.5rem, 3.1vw, 3.4rem);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-sub {
+      margin-top: 0.75rem;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .hero-body {
+      margin-top: 1rem;
+      font-size: 0.98rem;
+      color: #dddddd;
+      max-width: 32rem;
+    }
+
+    .hero-actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.5rem;
+      border: 1px solid var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease,
+        transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 0 0 1px #ffffff0d, 0 25px 60px #000;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 35px #000;
+    }
+
+    .btn-outline {
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #ffffff0d;
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .hero-meta span strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    .hero-photo-wrap {
+      justify-self: center;
+    }
+
+    .hero-photo-inner {
+      position: relative;
+      padding: 0.45rem;
+      border-radius: 999px;
+      background: linear-gradient(130deg, #fff, #444, #000);
+      box-shadow: 0 40px 70px #000;
+    }
+
+    .hero-photo {
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #000;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      
+    }
+
+    .hero-photo-tag {
+      position: absolute;
+      bottom: -0.65rem;
+      right: 1.8rem;
+      background: #000;
+      color: var(--text);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Sections */
+    section {
+      padding: 1.75rem 0 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.25rem;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .section-tagline {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .card-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      border-radius: 1.25rem;
+      border: 1px solid var(--border-soft);
+      padding: 1.1rem 1.2rem 1.15rem;
+      background: linear-gradient(145deg, #090909, #050505);
+      box-shadow: 0 18px 45px #000;
+    }
+
+    .card-muted {
+      background: #050505;
+      border-style: dashed;
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #d0d0d0;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.5fr);
+      gap: 1.5rem;
+    }
+
+    .about-grid p {
+      font-size: 0.95rem;
+      color: #dedede;
+    }
+
+    .about-highlight {
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    /* Experience */
+    .exp-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 2.4fr);
+      gap: 1.25rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .exp-item:last-child {
+      border-bottom: none;
+    }
+
+    .exp-left {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .exp-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: #111;
+    }
+
+    .exp-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      
+    }
+
+    .exp-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .exp-meta span {
+      display: block;
+    }
+
+    .exp-role {
+      font-size: 0.96rem;
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-bullets {
+      list-style: disc;
+      padding-left: 1.1rem;
+      margin-top: 0.3rem;
+      font-size: 0.9rem;
+      color: #d6d6d6;
+    }
+
+    /* Education */
+    .edu-item {
+      padding: 0.6rem 0 0.3rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+    }
+
+    .edu-title {
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .edu-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Projects */
+    .project-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .project-meta {
+      margin-top: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .project-meta span {
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 0.18rem 0.55rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skills-list {
+      list-style: none;
+      font-size: 0.88rem;
+      color: #dcdcdc;
+    }
+
+    .skills-list li + li {
+      margin-top: 0.2rem;
+    }
+
+    /* Contact */
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.6fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .contact-details p {
+      font-size: 0.95rem;
+      color: #dedede;
+    }
+
+    .contact-links {
+      margin-top: 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-size: 0.86rem;
+    }
+
+    .contact-links a {
+      border-bottom: 1px solid transparent;
+    }
+
+    .contact-links a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+      }
+
+      nav ul {
+        gap: 0.9rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo-wrap {
+        order: -1;
+        max-width: 260px;
+        width: 100%;
+      }
+
+      .about-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .wrapper {
+        padding-inline: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="logo-mark">MARIAH SALGADO</div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <h1 id="hero-title">Mariah Salgado</h1>
+          <p class="hero-sub">Computer Science • IT • Data • Administration</p>
+          <p class="hero-body">
+            I’m a recent Computer Science graduate with experience in 
+            front-end development, data analysis, IT support, and administrative work.
+             I enjoy solving real-world problems with clean, practical solutions, 
+             staying organized, supporting teams, and creating things from nothing 
+             into something meaningful and useful.
+          </p>
+
+          <div class="hero-actions">
+            <a href="MariahSalgado-Resume.pdf" class="btn btn-primary">Download Resume</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+
+          <div class="hero-meta">
+            <span>
+              <strong>B.S. Computer Science</strong>
+              Cal State Fullerton · 2025
+            </span>
+            <span>
+              <strong>Bilingual</strong>
+              English & Spanish
+            </span>
+            <span>
+              <strong>Focused On</strong>
+              Front-end, Data & IT Support, Administration
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap" aria-hidden="true">
+          <div class="hero-photo-inner">
+            <div class="hero-photo">
+              <img src="img/profile.png" alt="Portrait of Mariah Salgado" />
+            </div>
+            <div class="hero-photo-tag">CS Graduate</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" aria-labelledby="about-title">
+        <div class="section-header">
+          <h2 class="section-title" id="about-title">About</h2>
+          <p class="section-tagline">A little about who I am and how I work.</p>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <p>
+              I’m a first-generation who loves creating things that start as 
+              ideas and turn into something real. I’m naturally curious, organized, 
+              and creative, and I enjoy figuring things out whether it’s a new design, 
+              a new skill, or a new challenge. I like making things feel simple, intuitive, 
+              and intentional. I’m someone who notices details, stays calm under pressure, 
+              and brings clarity and purpose to everything I do.
+            </p>
+            <p class="about-highlight">
+            </p>
+          </div>
+
+          <div class="card card-muted">
+            <h3>At a glance</h3>
+            <div class="pill-row">
+              <span class="pill">B.S. Computer Science</span>
+              <span class="pill">Women in STEM</span>
+              <span class="pill">Front-End Dev</span>
+              <span class="pill">Data & Reporting</span>
+              <span class="pill">IT Support</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education" aria-labelledby="education-title">
+        <div class="section-header">
+          <h2 class="section-title" id="education-title">Education</h2>
+          <p class="section-tagline"></p>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-title">Bachelor of Science in Computer Science</div>
+          <div class="edu-meta">
+            California State University, Fullerton · Fullerton, California · Aug 2020 – May 2025
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" aria-labelledby="experience-title">
+        <div class="section-header">
+          <h2 class="section-title" id="experience-title">Experience</h2>
+          <p class="section-tagline">
+            Professional roles, internships, and leadership experience.
+          </p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-left">
+            <div class="exp-logo">
+              <img src="img/target.png" alt="Target logo" />
+            </div>
+            <div>
+              <div class="exp-role">Style Consultant</div>
+              <div class="exp-meta">
+                <span>Target · Yorba Linda, CA</span>
+                <span>Nov 2021 – Oct 2025</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ul class="exp-bullets">
+              <li>Delivered personalized customer service while aligning product recommendations with current fashion trends.</li>
+              <li>Supported inventory coordination and floor planning to maintain accurate stock levels and visual merchandising.</li>
+              <li>Applied attention to detail to resolve issues, streamline processes, and enhance the overall customer experience.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-left">
+            <div class="exp-logo">
+              <img src="img/fraud-fighter.png" alt="Company logo" />
+            </div>
+            <div>
+              <div class="exp-role">Front-End Developer Intern</div>
+              <div class="exp-meta">
+                <span>UVeriTech · Glendora, CA</span>
+                <span>Jun 2024 – Aug 2024</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ul class="exp-bullets">
+              <li>Built responsive front-end components using React.js, HTML, and CSS, improving page speed and usability.</li>
+              <li>Collaborated in Agile sprints with designers and engineers to develop scalable UI modules.</li>
+              <li>Practiced clean code standards and participated in peer reviews to ensure maintainability.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-left">
+            <div class="exp-logo">
+              <img src="img/aya.png" alt="Action Youth America logo" />
+            </div>
+            <div>
+              <div class="exp-role">Program Leader</div>
+              <div class="exp-meta">
+                <span>AYA After-School Program · Orange, CA</span>
+                <span>Jan 2023 – Jun 2024</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ul class="exp-bullets">
+              <li>Provided hands-on IT support for classroom laptops, including troubleshooting hardware/software issues and installing updates.</li>
+              <li>Deployed new software and maintained reliable system availability for daily student use.</li>
+              <li>Minimized downtime in a high-demand educational environment by proactively resolving issues.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-left">
+            <div class="exp-logo">
+              <img src="img/pluto-electric.png" alt="Pluto Electric logo" />
+            </div>
+            <div>
+              <div class="exp-role">Project Administrator Assistant</div>
+              <div class="exp-meta">
+                <span>Pluto Electric · Los Angeles, CA</span>
+                <span>Jan 2021 – Sept 2021</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ul class="exp-bullets">
+              <li>Managed daily operations and created Excel trackers for job scheduling, invoices, and progress status.</li>
+              <li>Handled calls, emails, and client inquiries to coordinate job estimates and service logistics.</li>
+              <li>Streamlined permit preparation and internal communication between electricians and project managers.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-left">
+            <div class="exp-logo">
+              <img src="img/shpe.png" alt="SHPE logo" />
+            </div>
+            <div>
+              <div class="exp-role">Member & Event Contributor</div>
+              <div class="exp-meta">
+                <span>Society of Hispanic Professional Engineers (SHPE), CSUF</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ul class="exp-bullets">
+              <li>Contributed to planning tech workshops, networking events, and mentorship meetups.</li>
+              <li>Collaborated with peers to promote diversity in STEM and support new student engagement.</li>
+              <li>Expanded professional network with engineers, recruiters, and other students in STEM.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-header">
+          <h2 class="section-title" id="projects-title">Projects</h2>
+          <p class="section-tagline">
+            Recent work that highlights my interests and skills.
+          </p>
+        </div>
+
+        <div class="card-row">
+          <article class="card">
+            <div class="project-tag">Data & Reporting</div>
+            <h3>Electrical Cost Insights – Budget Forecasting & Reporting Tool</h3>
+            <p>
+              A data-driven tool designed around simulated electrical contracting job costs,
+              helping business owners understand where their money goes and how to plan ahead.
+            </p>
+            <ul class="exp-bullets">
+              <li>Created a simulated dataset of job costs, including materials, labor, permits, and delays.</li>
+              <li>Built an Excel model to forecast project expenses based on historical averages and seasonal trends.</li>
+              <li>Used Python (Pandas) to clean and analyze data for budget overruns and high-cost job types.</li>
+              <li>Designed Tableau dashboards to visualize cost distribution by job category, timeline, and region.</li>
+            </ul>
+            <div class="project-meta">
+              <span>Python · Pandas</span>
+              <span>Excel</span>
+              <span>Tableau</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="project-tag">Mobile & UI</div>
+            <h3>Spill the 21 – iOS Party Game App</h3>
+            <p>
+              A SwiftUI party game app with 21 progressive levels designed to keep gameplay fun and dynamic,
+              built with scalability and performance in mind.
+            </p>
+            <ul class="exp-bullets">
+              <li>Built and designed the app using SwiftUI, ensuring stability and performance across devices.</li>
+              <li>Owned end-to-end development: requirements, UI/UX design, coding, testing, and pre-launch.</li>
+              <li>Implemented modular architecture and customizable themes for scalability and user experience.</li>
+            </ul>
+            <div class="project-meta">
+              <span>Swift · SwiftUI</span>
+              <span>UI/UX Design</span>
+              <span>Mobile Development</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" aria-labelledby="skills-title">
+        <div class="section-header">
+          <h2 class="section-title" id="skills-title">Skills</h2>
+          <p class="section-tagline">
+            Tools and strengths I bring to a team.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card">
+            <h3>Programming</h3>
+            <ul class="skills-list">
+              <li>Python, Java, R, C++</li>
+              <li>JavaScript, React, HTML, CSS</li>
+              <li>Swift & SwiftUI (project experience)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Data & Reporting</h3>
+            <ul class="skills-list">
+              <li>Excel (models, trackers, reporting)</li>
+              <li>Tableau & Power BI dashboards</li>
+              <li>Pandas & NumPy for data analysis</li>
+              <li>SQL / MySQL for queries and joins</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Systems & IT Support</h3>
+            <ul class="skills-list">
+              <li>Active Directory & Windows Server</li>
+              <li>Networking fundamentals (TCP/IP, DNS, DHCP)</li>
+              <li>System administration & security principles</li>
+              <li>IT support, troubleshooting & disaster recovery basics</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Languages & Collaboration</h3>
+            <ul class="skills-list">
+              <li>English (Fluent), Spanish (Fluent)</li>
+              <li>Agile collaboration & code reviews</li>
+              <li>Customer-focused communication</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="section-header">
+          <h2 class="section-title" id="contact-title">Contact</h2>
+          <p class="section-tagline">Let’s connect.</p>
+        </div>
+
+        <div class="contact-card card">
+          <div class="contact-details">
+            <p>
+              I’m actively exploring opportunities in software, data, administration and IT-focused roles.
+              If you think I could be a good fit please feel free to reach out.
+            </p>
+            <div class="contact-links">
+              <a href="mailto:Mariahhsall@gmail.com">Mariahhsall@gmail.com</a>
+              <a href="tel:+13236807946">(323) 680-7946</a>
+              <a href="https://www.linkedin.com/in/mariahsalgado" target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
+              <a href="https://github.com/MariahSalgado" target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            </div>
+          </div>
+          <div>
+            <p style="font-size:0.87rem;color:var(--muted);">
+              Prefer a traditional resume? You can download a PDF copy at the top of this page.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Mariah Salgado</span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
